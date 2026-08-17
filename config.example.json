@@ -1,0 +1,47 @@
+{
+  "input_dirs": {
+    "maintenance": "./data/maintenance",
+    "safety": "./data/safety",
+    "quality": "./data/quality"
+  },
+  "output_dir": "./output",
+  "state_dir": "./state",
+  "time_bucket": "1h",
+  "workers": 4,
+  "rules": {
+    "maintenance": {
+      "required": ["temperature", "pressure", "duration_min", "energy_kwh"],
+      "ranges": {
+        "temperature": { "min": 10, "max": 80 },
+        "pressure": { "min": 0.5, "max": 5.0 },
+        "duration_min": { "min": 1, "max": 480 },
+        "energy_kwh": { "min": 0, "max": 1000 }
+      }
+    },
+    "safety": {
+      "required": ["temperature", "humidity", "gas_level"],
+      "ranges": {
+        "temperature": { "min": 0, "max": 50 },
+        "humidity": { "min": 20, "max": 90 },
+        "gas_level": { "min": 0, "max": 50 }
+      }
+    },
+    "quality": {
+      "required": ["voltage", "capacity", "internal_resistance"],
+      "ranges": {
+        "voltage": { "min": 3.0, "max": 4.5 },
+        "capacity": { "min": 50, "max": 500 },
+        "internal_resistance": { "min": 0, "max": 100 }
+      }
+    }
+  },
+  "report_metrics": {
+    "energy": "energy_kwh",
+    "labor": "duration_min",
+    "consistency": ["voltage", "capacity"]
+  },
+  "consistency_thresholds": {
+    "voltage_spread": 0.2,
+    "capacity_spread": 50
+  }
+}
