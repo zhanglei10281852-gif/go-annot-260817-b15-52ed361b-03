@@ -44,7 +44,7 @@ func New(dirs map[string]string, filter Filter) *Ingester {
 func (in *Ingester) Ingest(ctx context.Context) (Result, error) {
 	var res Result
 	if err := ctx.Err(); err != nil {
-		return res, nil
+		return res, err
 	}
 	// Deterministic directory order keeps output stable across runs.
 	types := orderedKeys(in.dirs)
